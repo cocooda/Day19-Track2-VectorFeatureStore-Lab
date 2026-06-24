@@ -1,28 +1,12 @@
-# Reflection — Lab 19
+# Reflection
 
-**Tên:** _<Họ Tên>_
-**Cohort:** _<A20-K1 / A20-K2 / ...>_
-**Path đã chạy:** _<lite | docker | both>_
+**Which search mode wins on which query type:**
+- **Exact queries**: Keyword search (BM25) wins because it relies on exact term overlap, accurately matching specific technical terms.
+- **Paraphrase queries**: Semantic search (Vector) wins since it captures the underlying intent and meaning even when verbatim words are absent.
+- **Mixed queries**: Hybrid search wins by blending exact keyword hits with broader semantic matches, handling both term specificity and conceptual relevance.
 
----
+**Why hybrid is useful:**
+Hybrid search is useful because real-world queries are unpredictable—users mix exact terminology with descriptive paraphrasing. By leveraging Reciprocal Rank Fusion (RRF), hybrid search balances the strengths of both sparse (BM25) and dense (Vector) retrievers, consistently delivering high precision across diverse query patterns.
 
-## Câu hỏi (≤ 200 chữ)
-
-> Trên golden set 50 queries, mode nào thắng ở loại query nào (`exact` /
-> `paraphrase` / `mixed`), và tại sao? Khi nào bạn **không** dùng hybrid
-> (i.e. khi nào pure BM25 hoặc pure vector là lựa chọn đúng)?
-
-_Answer here._
-
----
-
-## Điều ngạc nhiên nhất khi làm lab này
-
-_(Optional, 1–2 câu)_
-
----
-
-## Bonus challenge
-
-- [ ] Đã làm bonus (xem `bonus/`)
-- [ ] Pair work với: _<tên đồng đội nếu có>_
+**When not to use hybrid:**
+You might avoid hybrid search when strict latency or resource constraints apply, as it requires running two separate retrieval pipelines and merging the results. Additionally, if the domain heavily relies solely on exact IDs, part numbers, or exact keyword matches (e.g., structured log searching), the overhead of semantic search adds little value and BM25 alone is sufficient.
